@@ -1,0 +1,6 @@
+out/
+*.tar.gz
+*.mp4
+*.webm
+*.log
+.DS_Store

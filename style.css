@@ -1,0 +1,118 @@
+:root {
+  --bg-deep: #040714;
+  --bg-glow: #140f30;
+  --cyan: #29f2ff;
+  --amber: #ffb830;
+  --magenta: #ff3b9a;
+  --text-light: #eef6ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, var(--bg-glow) 0%, var(--bg-deep) 78%);
+  color: var(--text-light);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.viewport-root {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0px, 1vw, 12px);
+}
+
+.game-stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #06091a;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(41, 242, 255, 0.2),
+    0 0 42px rgba(41, 242, 255, 0.08);
+  touch-action: manipulation;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.stage-controls {
+  position: absolute;
+  top: 2.1%;
+  right: 1.7%;
+  display: flex;
+  align-items: center;
+  gap: 0.65cqi;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid rgba(41, 242, 255, 0.35);
+  background: rgba(8, 12, 32, 0.78);
+  color: #dff8ff;
+  border-radius: 0.65cqi;
+  padding: 0.52cqi 0.95cqi;
+  font-family: ui-monospace, "Cascadia Mono", "Liberation Mono", Menlo, Consolas, monospace;
+  font-size: 1.02cqi;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.hud-btn[hidden] {
+  display: none;
+}
+
+.hud-btn:hover {
+  border-color: rgba(41, 242, 255, 0.85);
+  background: rgba(16, 24, 60, 0.9);
+}
+
+.hud-btn:active {
+  transform: scale(0.95);
+}
+
+.hud-btn.muted {
+  border-color: rgba(255, 59, 154, 0.55);
+  color: #ffc5e2;
+}
+
+@media (max-width: 640px) {
+  .viewport-root {
+    padding: 0;
+  }
+
+  .game-stage {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
